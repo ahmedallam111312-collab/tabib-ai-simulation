@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Clinical Clean Color Palette */
+    --background: 210 40% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Medical Blue Primary */
+    --primary: 200 98% 39%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 200 95% 95%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 25% 25%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 200 90% 94%;
+    --accent-foreground: 200 98% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Symptom Colors */
+    --symptom-confirmed: 158 64% 52%;
+    --symptom-confirmed-bg: 158 76% 94%;
+    --symptom-confirmed-foreground: 158 64% 25%;
+    
+    --symptom-negated: 0 84% 60%;
+    --symptom-negated-bg: 0 86% 95%;
+    --symptom-negated-foreground: 0 75% 35%;
+
+    /* Chat Colors */
+    --chat-user: 200 98% 39%;
+    --chat-user-foreground: 0 0% 100%;
+    --chat-ai: 210 40% 96%;
+    --chat-ai-foreground: 215 25% 15%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 200 98% 39%;
+
+    --radius: 0.75rem;
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(215 25% 15% / 0.08);
+    --shadow-medium: 0 4px 16px -4px hsl(215 25% 15% / 0.12);
+    --shadow-card: 0 1px 3px hsl(215 25% 15% / 0.04), 0 6px 16px -4px hsl(215 25% 15% / 0.08);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 200 98% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 90% 94%;
+    --sidebar-accent-foreground: 200 98% 30%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 200 98% 39%;
+
+    /* Font Family */
+    --font-english: 'Inter', system-ui, sans-serif;
+    --font-arabic: 'Cairo', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 200 90% 50%;
+    --primary-foreground: 222 47% 8%;
+    --primary-light: 200 50% 20%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 200 50% 20%;
+    --accent-foreground: 200 90% 70%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --symptom-confirmed: 158 64% 45%;
+    --symptom-confirmed-bg: 158 40% 15%;
+    --symptom-confirmed-foreground: 158 76% 80%;
+    
+    --symptom-negated: 0 70% 50%;
+    --symptom-negated-bg: 0 40% 15%;
+    --symptom-negated-foreground: 0 86% 85%;
+
+    --chat-user: 200 90% 50%;
+    --chat-user-foreground: 222 47% 8%;
+    --chat-ai: 217 33% 17%;
+    --chat-ai-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 200 90% 50%;
+
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 200 90% 50%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 200 50% 20%;
+    --sidebar-accent-foreground: 200 90% 70%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 200 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* RTL/LTR Font Switching */
+  [dir="ltr"] body {
+    font-family: var(--font-english);
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+}
+
+@layer components {
+  /* Symptom Pills */
+  .symptom-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200;
+  }
+
+  .symptom-pill-confirmed {
+    background-color: hsl(var(--symptom-confirmed-bg));
+    color: hsl(var(--symptom-confirmed-foreground));
+  }
+
+  .symptom-pill-negated {
+    background-color: hsl(var(--symptom-negated-bg));
+    color: hsl(var(--symptom-negated-foreground));
+  }
+
+  /* Chat Bubbles */
+  .chat-bubble {
+    @apply px-4 py-3 rounded-2xl max-w-[85%] shadow-sm;
+  }
+
+  .chat-bubble-user {
+    background-color: hsl(var(--chat-user));
+    color: hsl(var(--chat-user-foreground));
+    @apply rounded-br-md;
+  }
+
+  [dir="rtl"] .chat-bubble-user {
+    @apply rounded-br-2xl rounded-bl-md;
+  }
+
+  .chat-bubble-ai {
+    background-color: hsl(var(--chat-ai));
+    color: hsl(var(--chat-ai-foreground));
+    @apply rounded-bl-md;
+  }
+
+  [dir="rtl"] .chat-bubble-ai {
+    @apply rounded-bl-2xl rounded-br-md;
+  }
+
+  /* Heartbeat Animation */
+  .heartbeat-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: heartbeat-draw 2s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat-draw {
+    0% {
+      stroke-dashoffset: 1000;
+    }
+    50% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -1000;
+    }
+  }
+
+  /* Pulse Animation */
+  .pulse-dot {
+    animation: pulse-scale 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-scale {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.7;
+    }
+  }
+
+  /* Glass Card */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Scrollbar Styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+}
